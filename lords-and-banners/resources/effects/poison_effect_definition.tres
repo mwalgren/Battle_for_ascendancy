@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EffectDefinition" load_steps=4 format=3 uid="uid://etbuoj7ep5n6"]
+
+[ext_resource type="Texture2D" uid="uid://bny1xaw2w20i8" path="res://Art/effects/sprites/Poison-Icon-Prototype.png" id="1_dw50b"]
+[ext_resource type="Resource" uid="uid://c2j0fi46jb8fx" path="res://resources/effects/poison_effect_logic.tres" id="2_mg0qg"]
+[ext_resource type="Script" uid="uid://b4cw8flndw4r1" path="res://scripts/Effects/effect_definition.gd" id="3_cbgxr"]
+
+[resource]
+script = ExtResource("3_cbgxr")
+id = "Poison"
+display_name = "Poison"
+icon = ExtResource("1_dw50b")
+description = "Deals X damage at the end of each turn where X is the number of stacks on the enemy."
+base_dur = 3
+max_stacks = -1
+logic = ExtResource("2_mg0qg")
+metadata/_custom_type_script = "uid://b4cw8flndw4r1"

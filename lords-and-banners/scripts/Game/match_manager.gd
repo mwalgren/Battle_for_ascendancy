@@ -1,0 +1,100 @@
+extends Node2D
+
+
+#Turn owner variables and enum
+enum TURN_OWNER {NONE,PLAYER, ENEMY} 
+var current_turn_owner:TURN_OWNER
+var next_turn_owner:TURN_OWNER
+
+
+#Turn states, enum and variables
+enum TURN_STATES{NONE, START, DRAW, DEPLOY, BATTLE, END}
+var next_state:TURN_STATES
+var current_state:TURN_STATES
+var turn_num:int = 0
+
+
+#zone arrays and variables
+enum ZONE {BOARD, HAND, DISCARD, DECK, GRAVEYARD}
+var current_zone:ZONE
+
+#decks 
+var player_deck:DeckInstance
+var enemy_deck#:EnemyDeckInstance
+
+#ui
+@export var hand:HBoxContainer
+
+#decklist
+var _current_deck_list:DeckList = GameManager.current_deck_list
+
+#signals
+signal state_changed(prev, next)
+
+
+func _ready() -> void:
+	reset_board()
+	_build_player_deck(_current_deck_list)
+
+
+func reset_board():
+	turn_num = 0
+	set_state(TURN_STATES.START)
+
+
+func _build_player_deck(_deck_list:DeckList):
+	var deck_inst = DeckInstance.new()
+	deck_inst.build_from_decklist(_deck_list)
+	player_deck = deck_inst
+	print(player_deck, "player deck")
+
+
+func set_state(state:TURN_STATES):
+	if state == current_state:return
+	current_state = state
+
+	match state: 
+		TURN_STATES.NONE:
+			next_state = TURN_STATES.START
+
+		TURN_STATES.START:
+			turn_num += 1
+			next_state = TURN_STATES.DRAW
+
+		TURN_STATES.DRAW:
+			next_state = TURN_STATES.DEPLOY
+			if TURN_OWNER.PLAYER:
+				if turn_num < 2: 
+					player_deck.draw(1) #debug only 
+				else: player_deck.draw(1) #debug only 
+
+		TURN_STATES.DEPLOY:
+			next_state = TURN_STATES.BATTLE
+
+		TURN_STATES.BATTLE:
+			next_state = TURN_STATES.END
+
+		TURN_STATES.END:
+			next_state = TURN_STATES.START
+			next_player(next_turn_owner)
+
+
+func switch_next_state():
+	set_state(next_state)
+	state_changed.emit(current_state, next_state)
+
+
+func next_player(next_owner):
+	if current_turn_owner == next_owner:return
+	match next_owner:
+		TURN_OWNER.PLAYER:
+			current_turn_owner = TURN_OWNER.PLAYER
+			next_turn_owner = TURN_OWNER.ENEMY
+
+		TURN_OWNER.ENEMY:
+			current_turn_owner = TURN_OWNER.ENEMY
+			next_turn_owner = TURN_OWNER.PLAYER
+
+
+func _on_button_pressed() -> void:
+	switch_next_state()

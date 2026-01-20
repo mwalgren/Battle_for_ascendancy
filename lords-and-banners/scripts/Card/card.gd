@@ -1,0 +1,33 @@
+extends Control
+class_name cardBase
+
+@export var effect_badge_scn:PackedScene
+@export var effects_container:VBoxContainer
+
+var card_name:String
+var cost:int
+var health:int
+var armor:int
+var dmg:int
+var art:Texture
+
+
+func set_data(d):
+	card_name = d.card_name
+	cost = d.cost
+	health = d.max_health
+	armor = d.armor
+	dmg = d.base_dmg
+	art = d.card_art
+	if d.status_effects.size() > 0:
+		_set_effect_badge(d.status_effects)
+
+
+func _set_effect_badge(effects:Array):
+	for c in effects_container.get_children():
+		c.queue_free()
+
+	for e in effects:
+		var effect_inst = effect_badge_scn.instantiate()
+		effect_inst.set_icon(e.icon)
+		effects_container.add_child(effect_inst)

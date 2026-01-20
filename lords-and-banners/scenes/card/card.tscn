@@ -1,0 +1,41 @@
+[gd_scene load_steps=4 format=3 uid="uid://pcf3q3petvff"]
+
+[ext_resource type="Script" uid="uid://ckmetbkxbjb0b" path="res://scripts/Card/card.gd" id="1_imta7"]
+[ext_resource type="PackedScene" uid="uid://bwoxsvle13xm1" path="res://scenes/effects/effect_icon.tscn" id="2_vtcvk"]
+[ext_resource type="Texture2D" uid="uid://blnrb5qieaq1l" path="res://Art/card/frame.png" id="3_vtcvk"]
+
+[node name="Card" type="Control" node_paths=PackedStringArray("effects_container")]
+layout_mode = 3
+anchor_right = 0.26000002
+anchor_bottom = 0.46300003
+offset_right = 0.47998047
+offset_bottom = -0.024017334
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_imta7")
+effect_badge_scn = ExtResource("2_vtcvk")
+effects_container = NodePath("MarginContainer/effectsContainer")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="effectsContainer" type="VBoxContainer" parent="MarginContainer"]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="frame" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_vtcvk")
+expand_mode = 5
+stretch_mode = 5

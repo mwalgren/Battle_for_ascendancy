@@ -1,0 +1,92 @@
+[gd_scene load_steps=5 format=3 uid="uid://dpt7sw2scwb23"]
+
+[ext_resource type="Script" uid="uid://b3endgqgyrrcq" path="res://scripts/Game/match_manager.gd" id="1_h487x"]
+[ext_resource type="Script" uid="uid://c8bc83vffygd6" path="res://scripts/Game/battle_scene_script.gd" id="1_yhjeg"]
+[ext_resource type="Script" uid="uid://dhbage5i0kfwd" path="res://scripts/Game/hand_ui.gd" id="3_heui7"]
+[ext_resource type="PackedScene" uid="uid://pcf3q3petvff" path="res://scenes/card/card.tscn" id="4_4am3u"]
+
+[node name="BattleScene" type="Control" node_paths=PackedStringArray("hand_ui", "state_lbl", "btn", "match_mngr")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yhjeg")
+hand_ui = NodePath("Debug/Hand/HBoxContainer")
+state_lbl = NodePath("Debug/Control/MarginContainer/Label")
+btn = NodePath("Button")
+match_mngr = NodePath("MatchManager")
+
+[node name="MatchManager" type="Node2D" parent="." node_paths=PackedStringArray("hand")]
+script = ExtResource("1_h487x")
+hand = NodePath("../Debug/Hand/HBoxContainer")
+
+[node name="Debug" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Hand" type="Control" parent="Debug"]
+layout_mode = 1
+anchor_left = 0.18300001
+anchor_top = 0.83500004
+anchor_right = 0.85400003
+anchor_bottom = 1.123
+offset_left = -0.26701355
+offset_top = -0.08001709
+offset_right = -0.24603271
+offset_bottom = 0.29595947
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("3_heui7")
+card_scene = ExtResource("4_4am3u")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Debug/Hand"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="Debug"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 0.134
+offset_bottom = 0.16799927
+grow_horizontal = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Debug/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Debug/Control/MarginContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.93600005
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.535
+offset_left = -14.272095
+offset_top = -6.0
+offset_bottom = 2.3199768
+grow_horizontal = 0
+grow_vertical = 2
+text = "End Phase"
+
+[connection signal="state_changed" from="MatchManager" to="." method="_on_match_manager_state_changed"]
+[connection signal="pressed" from="Button" to="MatchManager" method="_on_button_pressed"]
