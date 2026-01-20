@@ -30,6 +30,7 @@ var _current_deck_list:DeckList = GameManager.current_deck_list
 
 #signals
 signal state_changed(prev, next)
+signal hand_changed(new_hand)
 
 
 func _ready() -> void:
@@ -46,7 +47,6 @@ func _build_player_deck(_deck_list:DeckList):
 	var deck_inst = DeckInstance.new()
 	deck_inst.build_from_decklist(_deck_list)
 	player_deck = deck_inst
-	print(player_deck, "player deck")
 
 
 func set_state(state:TURN_STATES):
@@ -66,7 +66,11 @@ func set_state(state:TURN_STATES):
 			if TURN_OWNER.PLAYER:
 				if turn_num < 2: 
 					player_deck.draw(1) #debug only 
-				else: player_deck.draw(1) #debug only 
+					hand_changed.emit(player_deck.hand_array)
+					print(player_deck.hand_array, "Current Hand") #debug only
+				else: 
+					player_deck.draw(1) #debug only 
+					hand_changed.emit(player_deck.hand_array)
 
 		TURN_STATES.DEPLOY:
 			next_state = TURN_STATES.BATTLE
@@ -96,5 +100,12 @@ func next_player(next_owner):
 			next_turn_owner = TURN_OWNER.PLAYER
 
 
-func _on_button_pressed() -> void:
+func _on_button_pressed() -> void: #debug only
 	switch_next_state()
+
+
+func _on_draw_pressed() -> void: #debug only
+	if current_state == TURN_STATES.DRAW:
+		player_deck.draw(1)
+		hand_changed.emit(player_deck.hand_array)
+	else: print("Cannot Draw During Non-Draw State")

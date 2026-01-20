@@ -20,6 +20,11 @@ config/icon="res://Art/icon.svg"
 cardRegistry="*res://Singletons/card_registry.gd"
 GameManager="*res://Singletons/game_manager.gd"
 
+[display]
+
+window/size/viewport_width=1440
+window/size/viewport_height=1000
+
 [file_customization]
 
 folder_colors={
