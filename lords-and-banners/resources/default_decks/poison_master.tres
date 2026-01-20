@@ -9,8 +9,7 @@ hero_icon = ExtResource("1_ljir1")
 hero_class = "Shadow"
 hero_subclass = "Poison Master"
 default_deck = {
-"A001": 2,
-"A002": 2,
-"A003": 2
+"A001": 5,
+"A002": 5
 }
 metadata/_custom_type_script = "uid://scb05g3e8wf6"

@@ -16,7 +16,9 @@ func reset_deck():
 
 
 func build_from_decklist(deck:DeckList):
-	if !deck:return
+	if !deck:
+		print("no deck found")
+		return
 	var curr_deck = deck.as_manifest()
 	for id in curr_deck.keys():
 		var card = cardRegistry.get_card(id)

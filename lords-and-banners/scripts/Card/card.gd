@@ -3,6 +3,10 @@ class_name cardBase
 
 @export var effect_badge_scn:PackedScene
 @export var effects_container:VBoxContainer
+@export var cost_lbl:Label
+@export var name_lbl:Label
+@export var dmg_lbl:Label
+@export var health_lbl:Label
 
 var card_name:String
 var cost:int
@@ -13,15 +17,22 @@ var art:Texture
 
 
 func set_data(d):
-	card_name = d.card_name
-	cost = d.cost
-	health = d.max_health
-	armor = d.armor
-	dmg = d.base_dmg
-	art = d.card_art
+	card_name = d.card_definition.card_name
+	cost = d.card_definition.cost
+	health = d.card_definition.max_health
+	armor = d.card_definition.armor
+	dmg = d.card_definition.base_dmg
+	art = d.card_definition.card_art
+	set_text()
 	if d.status_effects.size() > 0:
 		_set_effect_badge(d.status_effects)
 
+
+func set_text():
+	name_lbl.text = card_name
+	health_lbl.text = str(health)
+	dmg_lbl.text = str(dmg)
+	cost_lbl.text = str(cost)
 
 func _set_effect_badge(effects:Array):
 	for c in effects_container.get_children():
