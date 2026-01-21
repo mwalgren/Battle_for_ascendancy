@@ -51,12 +51,7 @@ func _set_effect_badge(effects:Array):
 		effects_container.add_child(effect_inst)
 
 
-func _on_mouse_entered() -> void:
-	print("Hovering Card")
-
 
 func _on_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("mouse_click"):
 		card_selected.emit(card_data)
-		print(card_data, "Card Selected : Signal Emitted")
-		print("Card Zone : ", card_zone)

@@ -2,26 +2,13 @@ extends HBoxContainer
 
 
 @export var card_scene:PackedScene
-@export var board_slot_scn:PackedScene
-var slots = 5
-var slot_array:Array = []
 
 signal up_to_match_manager
 
 func _ready() -> void:
-	add_player_slots()
+	pass
 
-
-func add_player_slots():
-	for i in range(slots):
-		var slot_instance = board_slot_scn.instantiate()
-		slot_array.append(slot_instance)
-		slot_instance.slot_clicked.connect(update_manager)
-		slot_instance.slot_index = i + 1
-		slot_instance.slot_owner = "player"
-		print(slot_instance.slot_index, " <- My Current Slot Index")
-		add_child(slot_instance)
-
+#need to add children to group "player_slots" because need to validate that slots  
 
 func refresh_board(board):
 
@@ -34,3 +21,21 @@ func refresh_board(board):
 
 func update_manager():
 	up_to_match_manager.emit()
+
+
+
+#Yep, I know. Its DISGUSTANG.
+func _on_slot_1_gui_input(event: InputEvent) -> void:
+	pass # Replace with function body.
+
+
+func _on_slot_2_gui_input(event: InputEvent) -> void:
+	pass # Replace with function body.
+
+
+func _on_slot_3_gui_input(event: InputEvent) -> void:
+	pass # Replace with function body.
+
+
+func _on_slot_4_gui_input(event: InputEvent) -> void:
+	pass # Replace with function body.

@@ -108,29 +108,21 @@ func _on_button_pressed() -> void: #debug only
 	switch_next_state()
 
 
-func _on_draw_pressed() -> void: #debug only
-	if current_state == TURN_STATES.DRAW:
-		player_deck.draw(1)
-		hand_changed.emit(player_deck.hand_array)
-	else: print("Cannot Draw During Non-Draw State")
-
-
 func _on_hand_card_in_hand_clicked(card: Variant) -> void:
 	currently_selected_card = card
-	check_playable()
+	check_playable(currently_selected_card)
 
 
-func check_playable() -> bool:
-	if currently_selected_card == null:return false
-	if currently_selected_card.has_acted_this_turn:return false
+func check_playable(card) -> bool:
+	if card == null:return false
+	if card.has_acted_this_turn:return false
 	if current_state != TURN_STATES.DEPLOY:return false
-	if player_deck.hand_array.has(currently_selected_card):
+	if player_deck.hand_array.has(card):
 		print("Card found in hand array")
 		return true
 	else: return false
 
 
-
 func _on_player_board_up_to_match_manager() -> void:
-	player_deck.play_from_hand(currently_selected_card)
+	player_deck.play_from_hand(check_playable(currently_selected_card))
 	board_changed.emit(player_deck.board_array)
