@@ -10,5 +10,5 @@ var owner
 var has_acted_this_turn:bool
 var is_exhausted:bool
 var was_played_this_turn:bool
-var zone
+var zone:String = "DECK"
 var status_effects:Array

@@ -4,7 +4,11 @@ extends Control
 @export var state_lbl:Label
 @export var btn:Button
 @export var match_mngr:Node
+
+@export var player_board:HBoxContainer
+@export var enemy_board:HBoxContainer
  
+
 
 func _ready() -> void:
 	update_debug_ui()

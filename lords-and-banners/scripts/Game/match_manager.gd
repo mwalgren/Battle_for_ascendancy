@@ -17,6 +17,8 @@ var turn_num:int = 0
 #zone arrays and variables
 enum ZONE {BOARD, HAND, DISCARD, DECK, GRAVEYARD}
 var current_zone:ZONE
+var currently_selected_card
+
 
 #decks 
 var player_deck:DeckInstance
@@ -24,6 +26,7 @@ var enemy_deck#:EnemyDeckInstance
 
 #ui
 @export var hand:HBoxContainer
+@export var player_board:HBoxContainer
 
 #decklist
 var _current_deck_list:DeckList = GameManager.current_deck_list
@@ -31,6 +34,7 @@ var _current_deck_list:DeckList = GameManager.current_deck_list
 #signals
 signal state_changed(prev, next)
 signal hand_changed(new_hand)
+signal board_changed(new_board)
 
 
 func _ready() -> void:
@@ -109,3 +113,24 @@ func _on_draw_pressed() -> void: #debug only
 		player_deck.draw(1)
 		hand_changed.emit(player_deck.hand_array)
 	else: print("Cannot Draw During Non-Draw State")
+
+
+func _on_hand_card_in_hand_clicked(card: Variant) -> void:
+	currently_selected_card = card
+	check_playable()
+
+
+func check_playable() -> bool:
+	if currently_selected_card == null:return false
+	if currently_selected_card.has_acted_this_turn:return false
+	if current_state != TURN_STATES.DEPLOY:return false
+	if player_deck.hand_array.has(currently_selected_card):
+		print("Card found in hand array")
+		return true
+	else: return false
+
+
+
+func _on_player_board_up_to_match_manager() -> void:
+	player_deck.play_from_hand(currently_selected_card)
+	board_changed.emit(player_deck.board_array)

@@ -4,14 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://bwoxsvle13xm1" path="res://scenes/effects/effect_icon.tscn" id="2_vtcvk"]
 [ext_resource type="Texture2D" uid="uid://blnrb5qieaq1l" path="res://Art/card/frame.png" id="3_vtcvk"]
 
-[node name="Card" type="Control" node_paths=PackedStringArray("effects_container", "cost_lbl", "name_lbl", "dmg_lbl", "health_lbl")]
+[node name="Card" type="Control" node_paths=PackedStringArray("effects_container", "cost_lbl", "name_lbl", "dmg_lbl", "health_lbl", "zone_lbl")]
 clip_contents = true
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 3
-anchor_right = 0.22200002
-anchor_bottom = 0.395
-offset_right = 0.25598145
-offset_bottom = 0.039993286
+anchor_right = 0.178
+anchor_bottom = 0.2
+offset_right = -0.32000732
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_imta7")
@@ -21,16 +20,19 @@ cost_lbl = NodePath("cost")
 name_lbl = NodePath("name")
 dmg_lbl = NodePath("damage")
 health_lbl = NodePath("health")
+zone_lbl = NodePath("Zone")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -74.06
-offset_right = 25.0
-offset_bottom = 74.06
+anchors_preset = -1
+anchor_top = 0.21100001
+anchor_right = 0.098000005
+anchor_bottom = 0.78900003
+offset_top = -0.07600021
+offset_right = -0.08800125
+offset_bottom = 0.07598877
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="effectsContainer" type="VBoxContainer" parent="MarginContainer"]
 custom_minimum_size = Vector2(25, 0)
@@ -44,6 +46,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("3_vtcvk")
 expand_mode = 3
 stretch_mode = 6
@@ -82,3 +85,22 @@ offset_right = 253.0
 offset_bottom = 31.0
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Zone" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -11.5
+offset_right = 0.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

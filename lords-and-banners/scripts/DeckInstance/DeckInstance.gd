@@ -41,7 +41,12 @@ func draw(n:int = 1):
 		var card_to_draw = deck_array.pop_front()
 		hand_array.append(card_to_draw)
 
-
+func play_from_hand(card):
+	if hand_array.has(card):
+		for i in hand_array.size():
+			if hand_array[i] == card:
+				var card_to_play = hand_array[i].pop_front()
+				board_array.append(card_to_play)
 
 func discard(card:CardInstance):
 	graveyard_array.append(card)
