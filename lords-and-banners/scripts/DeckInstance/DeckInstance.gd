@@ -6,6 +6,7 @@ var deck_array:Array = []
 var hand_array:Array = []
 var graveyard_array:Array = []
 var board_array:Array = []
+var board_map:Dictionary = {}
 
 
 func reset_deck():
@@ -41,12 +42,11 @@ func draw(n:int = 1):
 		var card_to_draw = deck_array.pop_front()
 		hand_array.append(card_to_draw)
 
-func play_from_hand(card):
+func play_from_hand(card, board_slot_idx):
 	if hand_array.has(card):
-		for i in hand_array.size():
-			if hand_array[i] == card:
-				var card_to_play = hand_array[i].pop_front()
-				board_array.append(card_to_play)
+			board_map[board_slot_idx] = card
+			hand_array.erase(card)
+	else: push_error("Card not found in Hand Array")
 
 func discard(card:CardInstance):
 	graveyard_array.append(card)

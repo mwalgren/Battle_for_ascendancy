@@ -3,39 +3,35 @@ extends HBoxContainer
 
 @export var card_scene:PackedScene
 
-signal up_to_match_manager
+signal check_slot_playability(slot_idx)
 
 func _ready() -> void:
+	assign_slot_idx()
+
+
+func refresh_board(board:Dictionary):
+	for slot in get_children():
+		var anchor = slot.get_node("CardAnchor")
+		for child in anchor.get_children():
+			anchor.remove_child(child)
+	for slot_idx in board.keys():
+		var new_slots = get_children()[slot_idx]
+		var anchor = new_slots.get_node("CardAnchor")
+		var card_view = board[slot_idx].card_view
+		anchor.add_child(card_view)
+
+
+func assign_slot_idx():
+	var slots = get_children()
+	for i in range(slots.size()):
+		slots[i].slot_index = i
+		slots[i].slot_owner = "player"
+		slots[i].slot_clicked.connect(send_slot_data)
+
+
+func send_slot_data(slot_data):
+	check_slot_playability.emit(slot_data)
+
+
+func reset_board():
 	pass
-
-#need to add children to group "player_slots" because need to validate that slots  
-
-func refresh_board(board):
-
-	for card_inst in board:
-		var card_node = card_scene.instantiate()
-		add_child(card_node)
-		card_inst.zone = "BOARD"
-		card_node.set_data(card_inst)
-		card_node.set_text()
-
-func update_manager():
-	up_to_match_manager.emit()
-
-
-
-#Yep, I know. Its DISGUSTANG.
-func _on_slot_1_gui_input(event: InputEvent) -> void:
-	pass # Replace with function body.
-
-
-func _on_slot_2_gui_input(event: InputEvent) -> void:
-	pass # Replace with function body.
-
-
-func _on_slot_3_gui_input(event: InputEvent) -> void:
-	pass # Replace with function body.
-
-
-func _on_slot_4_gui_input(event: InputEvent) -> void:
-	pass # Replace with function body.

@@ -18,6 +18,7 @@ var turn_num:int = 0
 enum ZONE {BOARD, HAND, DISCARD, DECK, GRAVEYARD}
 var current_zone:ZONE
 var currently_selected_card
+var currently_selected_slot_idx
 
 
 #decks 
@@ -28,13 +29,14 @@ var enemy_deck#:EnemyDeckInstance
 @export var hand:HBoxContainer
 @export var player_board:HBoxContainer
 
+
 #decklist
 var _current_deck_list:DeckList = GameManager.current_deck_list
 
 #signals
 signal state_changed(prev, next)
 signal hand_changed(new_hand)
-signal board_changed(new_board)
+signal board_changed(new_board, slot_index)
 
 
 func _ready() -> void:
@@ -109,8 +111,10 @@ func _on_button_pressed() -> void: #debug only
 
 
 func _on_hand_card_in_hand_clicked(card: Variant) -> void:
-	currently_selected_card = card
-	check_playable(currently_selected_card)
+	if check_playable(currently_selected_card):
+		push_error("Card Not Playable")
+		currently_selected_card = null
+	else: currently_selected_card = card
 
 
 func check_playable(card) -> bool:
@@ -122,7 +126,21 @@ func check_playable(card) -> bool:
 		return true
 	else: return false
 
+func check_slot_playability(slot) ->bool :
+	if player_deck.board_map.has(slot):
+		return false
+	else: 
+		move_card_to_board(currently_selected_card, currently_selected_slot_idx)
+		return true
 
-func _on_player_board_up_to_match_manager() -> void:
-	player_deck.play_from_hand(check_playable(currently_selected_card))
-	board_changed.emit(player_deck.board_array)
+
+func _on_player_board_check_slot_playability(slot_idx: Variant) -> void:
+	if not check_slot_playability(slot_idx):
+		push_error("Card Not Playable")
+		currently_selected_slot_idx = null
+	else: currently_selected_slot_idx = slot_idx
+
+
+func move_card_to_board(card, slot_num):
+	player_deck.play_from_hand(card, slot_num)
+	board_changed.emit(card,slot_num)
