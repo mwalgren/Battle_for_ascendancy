@@ -10,15 +10,15 @@ func _ready() -> void:
 
 
 func refresh_board(board:Dictionary):
-	for slot in get_children():
-		var anchor = slot.get_node("CardAnchor")
-		for child in anchor.get_children():
-			anchor.remove_child(child)
+
 	for slot_idx in board.keys():
 		var new_slots = get_children()[slot_idx]
 		var anchor = new_slots.get_node("CardAnchor")
+		print(board[slot_idx], "<- Slot IDX")
 		var card_view = board[slot_idx].card_view
-		anchor.add_child(card_view)
+		if card_view != null:
+			anchor.add_child(card_view)
+		else: print("Card View is Null")
 
 
 func assign_slot_idx():
@@ -34,4 +34,11 @@ func send_slot_data(slot_data):
 
 
 func reset_board():
-	pass
+	for slot in get_children():
+		var anchor = slot.get_node("CardAnchor")
+		for child in anchor.get_children():
+			anchor.remove_child(child)
+
+
+func _on_match_manager_board_changed(new_board: Variant) -> void:
+	refresh_board(new_board)

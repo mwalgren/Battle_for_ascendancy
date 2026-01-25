@@ -303,6 +303,7 @@ position = Vector2(716, 635)
 [connection signal="gui_input" from="board_zone/player_board/slot_2" to="board_zone/player_board/slot_2" method="_on_gui_input"]
 [connection signal="gui_input" from="board_zone/player_board/slot_3" to="board_zone/player_board/slot_3" method="_on_gui_input"]
 [connection signal="gui_input" from="board_zone/player_board/slot_4" to="board_zone/player_board/slot_4" method="_on_gui_input"]
+[connection signal="board_changed" from="MatchManager" to="board_zone/player_board" method="_on_match_manager_board_changed"]
 [connection signal="hand_changed" from="MatchManager" to="Hand" method="_on_match_manager_hand_changed"]
 [connection signal="state_changed" from="MatchManager" to="." method="_on_match_manager_state_changed"]
 [connection signal="card_in_hand_clicked" from="Hand" to="MatchManager" method="_on_hand_card_in_hand_clicked"]

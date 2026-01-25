@@ -36,7 +36,7 @@ var _current_deck_list:DeckList = GameManager.current_deck_list
 #signals
 signal state_changed(prev, next)
 signal hand_changed(new_hand)
-signal board_changed(new_board, slot_index)
+signal board_changed(new_board)
 
 
 func _ready() -> void:
@@ -130,7 +130,6 @@ func check_slot_playability(slot) ->bool :
 	if player_deck.board_map.has(slot):
 		return false
 	else: 
-		move_card_to_board(currently_selected_card, currently_selected_slot_idx)
 		return true
 
 
@@ -138,9 +137,11 @@ func _on_player_board_check_slot_playability(slot_idx: Variant) -> void:
 	if not check_slot_playability(slot_idx):
 		push_error("Card Not Playable")
 		currently_selected_slot_idx = null
-	else: currently_selected_slot_idx = slot_idx
+	else: 
+		currently_selected_slot_idx = slot_idx
+		move_card_to_board(currently_selected_card, currently_selected_slot_idx)
 
 
 func move_card_to_board(card, slot_num):
 	player_deck.play_from_hand(card, slot_num)
-	board_changed.emit(card,slot_num)
+	board_changed.emit(player_deck.board_map)

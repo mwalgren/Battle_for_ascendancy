@@ -20,6 +20,7 @@ func refresh_hand(hand):
 		card_container.add_child(card_node)
 		card_inst.zone = "HAND"
 		card_node.set_data(card_inst)
+		card_inst.card_view = card_node
 		card_node.set_text()
 
 

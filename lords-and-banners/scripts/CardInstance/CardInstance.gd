@@ -3,6 +3,7 @@ class_name CardInstance
 
 
 var card_definition:Resource
+var card_view
 var current_health:int
 var current_attack:int
 var current_armor:int
