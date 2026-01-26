@@ -1,6 +1,6 @@
 extends Control
 
-var slot_index:int
+var slot_index
 var slot_owner:String
 var occupied:bool
 

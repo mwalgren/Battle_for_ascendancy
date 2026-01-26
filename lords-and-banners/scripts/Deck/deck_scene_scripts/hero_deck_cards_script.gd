@@ -23,7 +23,6 @@ func reset_data():
 func _on_button_pressed() -> void:
 	if _data != null:
 		GameManager.default_deck_selected = _data
-		print(GameManager.default_deck_selected, "deck selected")
 		build_deck_from_default()
 		next_scene()
 	else: push_error("Deck Not Found")

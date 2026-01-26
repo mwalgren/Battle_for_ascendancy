@@ -7,7 +7,8 @@ extends Control
 
 @export var player_board:HBoxContainer
 @export var enemy_board:HBoxContainer
- 
+@export var deck_print:Label
+@export var hand_print:Label
 
 
 func _ready() -> void:
@@ -27,5 +28,16 @@ func update_debug_ui():
 		state_lbl.text = "BATTLE"
 	else: state_lbl.text = "END"
 
+	update_labels(match_mngr.player_deck.deck_array, deck_print)
+	update_labels(match_mngr.player_deck.hand_array, hand_print)
+
 func _on_match_manager_state_changed(_prev: Variant, _next: Variant) -> void:
 	update_debug_ui()
+
+func update_labels(array_to_print, label):
+	if label:
+		if array_to_print:
+			var lines = ""
+			for i in array_to_print:
+				lines += str(i.zone) + " " + str(i.card_definition.card_name) + "\n"
+			label.text = lines
