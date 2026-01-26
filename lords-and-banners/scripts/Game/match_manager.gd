@@ -16,16 +16,15 @@ var turn_num:int = 0
 
 #zone arrays and variables
 enum ZONE {BOARD, HAND, DISCARD, DECK, GRAVEYARD}
-var current_zone:ZONE
-var currently_selected_card
-var currently_selected_slot_idx
+var _currently_selected_card
+var _currently_selected_slot_idx
 
 
-#decks 
+#deck variables
 var player_deck:DeckInstance
 var enemy_deck#:EnemyDeckInstance
 
-#ui
+#ui nodes
 @export var hand:HBoxContainer
 @export var player_board:HBoxContainer
 
@@ -35,26 +34,24 @@ var _current_deck_list:DeckList = GameManager.current_deck_list
 
 #signals
 signal state_changed(prev, next)
-signal hand_changed(new_hand)
-signal board_changed(new_board)
-
+signal hand_changed(new_hand:Array)
 
 func _ready() -> void:
 	reset_board()
 	_build_player_deck(_current_deck_list)
 
-
+#reset board for play
 func reset_board():
 	turn_num = 0
 	set_state(TURN_STATES.START)
 
-
+#build the player deck instance
 func _build_player_deck(_deck_list:DeckList):
 	var deck_inst = DeckInstance.new()
 	deck_inst.build_from_decklist(_deck_list)
 	player_deck = deck_inst
 
-
+#state machine
 func set_state(state:TURN_STATES):
 	if state == current_state:return
 	current_state = state
@@ -73,9 +70,8 @@ func set_state(state:TURN_STATES):
 				if turn_num < 2: 
 					player_deck.draw(1) #debug only 
 					hand_changed.emit(player_deck.hand_array)
-					print(player_deck.hand_array, "Current Hand") #debug only
 				else: 
-					player_deck.draw(1) #debug only 
+					player_deck.draw(1)
 					hand_changed.emit(player_deck.hand_array)
 
 		TURN_STATES.DEPLOY:
@@ -88,12 +84,12 @@ func set_state(state:TURN_STATES):
 			next_state = TURN_STATES.START
 			next_player(next_turn_owner)
 
-
+#manually switch states
 func switch_next_state():
 	set_state(next_state)
 	state_changed.emit(current_state, next_state)
 
-
+#switch player turn order
 func next_player(next_owner):
 	if current_turn_owner == next_owner:return
 	match next_owner:
@@ -105,43 +101,32 @@ func next_player(next_owner):
 			current_turn_owner = TURN_OWNER.ENEMY
 			next_turn_owner = TURN_OWNER.PLAYER
 
-
+#debug testing may end up keeping
 func _on_button_pressed() -> void: #debug only
 	switch_next_state()
 
+# signal socket takes in the players selected slot and stores it. Needs validity check added
+func _on_player_board_selected_slot(slot: Variant) -> void:
+	if slot:
+		_currently_selected_slot_idx = slot
 
-func _on_hand_card_in_hand_clicked(card: Variant) -> void:
-	if check_playable(currently_selected_card):
-		push_error("Card Not Playable")
-		currently_selected_card = null
-	else: currently_selected_card = card
+# signal socket takes in the players selected card and stores it. Needs validity check added
+func _on_hand_card_play_requested(card: Variant) -> void:
+	_currently_selected_card = card
 
+#card validator
+func can_play_card(card:CardInstance):
+	#checks : 
+	# slot index < max number of slots
+	# slot isnt occupied (player_deck.board_map.has(slot_idx)
+	pass
 
-func check_playable(card) -> bool:
-	if card == null:return false
-	if card.has_acted_this_turn:return false
-	if current_state != TURN_STATES.DEPLOY:return false
-	if player_deck.hand_array.has(card):
-		print("Card found in hand array")
-		return true
-	else: return false
-
-func check_slot_playability(slot) ->bool :
-	if player_deck.board_map.has(slot):
-		return false
-	else: 
-		return true
-
-
-func _on_player_board_check_slot_playability(slot_idx: Variant) -> void:
-	if not check_slot_playability(slot_idx):
-		push_error("Card Not Playable")
-		currently_selected_slot_idx = null
-	else: 
-		currently_selected_slot_idx = slot_idx
-		move_card_to_board(currently_selected_card, currently_selected_slot_idx)
-
-
-func move_card_to_board(card, slot_num):
-	player_deck.play_from_hand(card, slot_num)
-	board_changed.emit(player_deck.board_map)
+func can_place_in_slot(slot_idx:int):
+	# checks : 
+	# card is not null
+	# must be the deploy state
+	# card must be in hand (check hand array for card)
+	# card.owner is player 
+	# card is not exhausted (has already acted this turn)
+	# player has enough mana to play the card
+	pass

@@ -18,7 +18,6 @@ func reset_deck():
 
 func build_from_decklist(deck:DeckList):
 	if !deck:
-		print("no deck found")
 		return
 	var curr_deck = deck.as_manifest()
 	for id in curr_deck.keys():
@@ -26,9 +25,9 @@ func build_from_decklist(deck:DeckList):
 		var count = curr_deck[id]
 		for n in range(count):
 			var card_instance = create_card_inst(card)
+			card_instance.zone = "DECK"
 			deck_array.append(card_instance)
 	deck_array.shuffle()
-	print(deck_array, "Deck Array")
 
 
 func draw(n:int = 1):
@@ -40,6 +39,7 @@ func draw(n:int = 1):
 		return 
 	for num in range(n):
 		var card_to_draw = deck_array.pop_front()
+		card_to_draw.zone = "HAND"
 		hand_array.append(card_to_draw)
 
 func play_from_hand(card, board_slot_idx):

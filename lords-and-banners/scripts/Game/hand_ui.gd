@@ -4,30 +4,25 @@ extends Control
 @export var card_scene:PackedScene
 @export var card_container:HBoxContainer
 
-signal card_in_hand_clicked(card)
+signal card_play_requested(card)
 
-func _update_hand(new_hand):
-	refresh_hand(new_hand)
+func build_hand(hand):
+	for card in hand:
+		if card.card_view != null:
+			continue
+		var card_view = card_scene.instantiate()
+		card_view.card_selected.connect(request_card_play)
+		card_view.set_data(card)
+		card_view.set_text()
+		card.card_view = card_view
+		card_container.add_child(card_view)
 
+func reset_hand():
+	for i in card_container.get_children():
+		card_container.remove_child(i)
 
-func refresh_hand(hand):
-	for c in card_container.get_children():
-		c.queue_free()
+func _on_match_manager_hand_changed(new_hand: Array) -> void:
+	build_hand(new_hand)
 
-	for card_inst in hand:
-		var card_node = card_scene.instantiate()
-		card_node.card_selected.connect(update_card_selected)
-		card_container.add_child(card_node)
-		card_inst.zone = "HAND"
-		card_node.set_data(card_inst)
-		card_inst.card_view = card_node
-		card_node.set_text()
-
-
-func _on_match_manager_hand_changed(new_hand: Variant) -> void:
-	_update_hand(new_hand)
-	print(new_hand)
-
-
-func update_card_selected(card_instance):
-	card_in_hand_clicked.emit(card_instance)
+func request_card_play(card):
+	card_play_requested.emit(card)

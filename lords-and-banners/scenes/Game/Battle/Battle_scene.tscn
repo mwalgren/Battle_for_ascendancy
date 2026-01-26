@@ -5,12 +5,12 @@
 [ext_resource type="Script" uid="uid://d3fcajrv1mriy" path="res://scripts/Board/player_board.gd" id="2_ahewy"]
 [ext_resource type="Script" uid="uid://dhbage5i0kfwd" path="res://scripts/Game/hand_ui.gd" id="3_heui7"]
 [ext_resource type="PackedScene" uid="uid://pcf3q3petvff" path="res://scenes/card/card.tscn" id="4_4am3u"]
-[ext_resource type="Script" uid="uid://dvjar268o4upq" path="res://scenes/Game/Battle/slot_1.gd" id="4_o1g0v"]
-[ext_resource type="Script" uid="uid://brtgp7nnhdfva" path="res://scenes/Game/Battle/slot_2.gd" id="5_jftxd"]
-[ext_resource type="Script" uid="uid://b3wj711cef61b" path="res://scenes/Game/Battle/slot_3.gd" id="6_jftxd"]
-[ext_resource type="Script" uid="uid://oe06omjmacdp" path="res://scenes/Game/Battle/slot_4.gd" id="7_pined"]
+[ext_resource type="Script" uid="uid://dvjar268o4upq" path="res://scripts/Board/slot_1.gd" id="4_o1g0v"]
+[ext_resource type="Script" uid="uid://brtgp7nnhdfva" path="res://scripts/Board/slot_2.gd" id="5_jftxd"]
+[ext_resource type="Script" uid="uid://b3wj711cef61b" path="res://scripts/Board/slot_3.gd" id="6_jftxd"]
+[ext_resource type="Script" uid="uid://oe06omjmacdp" path="res://scripts/Board/slot_4.gd" id="7_pined"]
 
-[node name="BattleScene" type="Control" node_paths=PackedStringArray("hand_ui", "state_lbl", "btn", "match_mngr", "player_board", "enemy_board")]
+[node name="BattleScene" type="Control" node_paths=PackedStringArray("hand_ui", "state_lbl", "btn", "match_mngr", "player_board", "enemy_board", "deck_print", "hand_print")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,6 +24,8 @@ btn = NodePath("Debug/EndPhase")
 match_mngr = NodePath("MatchManager")
 player_board = NodePath("board_zone/player_board")
 enemy_board = NodePath("board_zone/enemy_board")
+deck_print = NodePath("Debug/Deck_View/Deck_Text")
+hand_print = NodePath("Debug/Hand_view/Hand_Text")
 metadata/_edit_lock_ = true
 
 [node name="board_zone" type="VBoxContainer" parent="."]
@@ -113,7 +115,6 @@ mouse_filter = 0
 theme_override_constants/separation = 20
 alignment = 1
 script = ExtResource("2_ahewy")
-card_scene = ExtResource("4_4am3u")
 
 [node name="slot_1" type="Control" parent="board_zone/player_board"]
 custom_minimum_size = Vector2(256, 256)
@@ -198,9 +199,10 @@ offset_left = -276.0
 offset_right = -236.0
 offset_bottom = 40.0
 
-[node name="MatchManager" type="Node2D" parent="." node_paths=PackedStringArray("hand")]
+[node name="MatchManager" type="Node2D" parent="." node_paths=PackedStringArray("hand", "player_board")]
 script = ExtResource("1_h487x")
 hand = NodePath("../Hand/HBoxContainer")
+player_board = NodePath("../board_zone/player_board")
 
 [node name="Hand" type="Control" parent="." node_paths=PackedStringArray("card_container")]
 custom_minimum_size = Vector2(256, 256)
@@ -295,16 +297,52 @@ grow_horizontal = 0
 grow_vertical = 2
 text = "End "
 
+[node name="Deck_View" type="Control" parent="Debug"]
+layout_mode = 1
+anchor_top = 0.1
+anchor_right = 0.123
+anchor_bottom = 1.0
+offset_right = 0.24899292
+offset_bottom = -545.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Deck_Text" type="Label" parent="Debug/Deck_View"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Hand_view" type="Control" parent="Debug"]
+anchors_preset = 0
+offset_left = -2.0
+offset_top = 1063.0
+offset_right = 196.0
+offset_bottom = 1274.0
+
+[node name="Hand_Text" type="Label" parent="Debug/Hand_view"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(716, 635)
 
-[connection signal="check_slot_playability" from="board_zone/player_board" to="MatchManager" method="_on_player_board_check_slot_playability"]
+[connection signal="selected_slot" from="board_zone/player_board" to="MatchManager" method="_on_player_board_selected_slot"]
 [connection signal="gui_input" from="board_zone/player_board/slot_1" to="board_zone/player_board/slot_1" method="_on_gui_input"]
+[connection signal="slot_clicked" from="board_zone/player_board/slot_1" to="board_zone/player_board" method="_on_slot_1_slot_clicked"]
 [connection signal="gui_input" from="board_zone/player_board/slot_2" to="board_zone/player_board/slot_2" method="_on_gui_input"]
+[connection signal="slot_clicked" from="board_zone/player_board/slot_2" to="board_zone/player_board" method="_on_slot_2_slot_clicked"]
 [connection signal="gui_input" from="board_zone/player_board/slot_3" to="board_zone/player_board/slot_3" method="_on_gui_input"]
+[connection signal="slot_clicked" from="board_zone/player_board/slot_3" to="board_zone/player_board" method="_on_slot_3_slot_clicked"]
 [connection signal="gui_input" from="board_zone/player_board/slot_4" to="board_zone/player_board/slot_4" method="_on_gui_input"]
-[connection signal="board_changed" from="MatchManager" to="board_zone/player_board" method="_on_match_manager_board_changed"]
+[connection signal="slot_clicked" from="board_zone/player_board/slot_4" to="board_zone/player_board" method="_on_slot_4_slot_clicked"]
 [connection signal="hand_changed" from="MatchManager" to="Hand" method="_on_match_manager_hand_changed"]
 [connection signal="state_changed" from="MatchManager" to="." method="_on_match_manager_state_changed"]
-[connection signal="card_in_hand_clicked" from="Hand" to="MatchManager" method="_on_hand_card_in_hand_clicked"]
+[connection signal="card_play_requested" from="Hand" to="MatchManager" method="_on_hand_card_play_requested"]
 [connection signal="pressed" from="Debug/EndPhase" to="MatchManager" method="_on_button_pressed"]
