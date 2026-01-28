@@ -14,6 +14,7 @@ func reset_deck():
 	hand_array = []
 	graveyard_array = []
 	board_array = []
+	board_map = {}
 
 
 func build_from_decklist(deck:DeckList):
@@ -44,8 +45,10 @@ func draw(n:int = 1):
 
 func play_from_hand(card, board_slot_idx):
 	if hand_array.has(card):
-			board_map[board_slot_idx] = card
+			card.zone = "BOARD"
+			print("PLAY:", card, " zone:", card.zone)
 			hand_array.erase(card)
+			board_map[board_slot_idx] = card
 	else: push_error("Card not found in Hand Array")
 
 func discard(card:CardInstance):

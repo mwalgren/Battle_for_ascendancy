@@ -20,6 +20,10 @@ var card_zone
 
 signal card_selected(card)
 
+
+func _ready() -> void:
+	add_to_group("card_views")
+
 func set_data(d):
 	card_name = d.card_definition.card_name
 	cost = d.card_definition.cost
@@ -49,8 +53,6 @@ func _set_effect_badge(effects:Array):
 		var effect_inst = effect_badge_scn.instantiate()
 		effect_inst.set_icon(e.icon)
 		effects_container.add_child(effect_inst)
-
-
 
 func _on_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("mouse_click"):
