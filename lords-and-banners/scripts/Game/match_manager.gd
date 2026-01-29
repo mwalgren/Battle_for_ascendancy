@@ -41,6 +41,7 @@ func _ready() -> void:
 	reset_board()
 	_build_player_deck(_current_deck_list)
 	current_turn_owner = TURN_OWNER.PLAYER
+	next_turn_owner = TURN_OWNER.ENEMY
 
 #reset board for play
 func reset_board():

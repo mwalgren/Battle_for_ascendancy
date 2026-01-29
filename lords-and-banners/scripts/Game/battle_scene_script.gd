@@ -9,6 +9,7 @@ extends Control
 @export var enemy_board:HBoxContainer
 @export var deck_print:Label
 @export var hand_print:Label
+@export var turn_owner_lbl:Label
 
 
 func _ready() -> void:
@@ -33,6 +34,7 @@ func update_debug_ui():
 
 func _on_match_manager_state_changed(_prev: Variant, _next: Variant) -> void:
 	update_debug_ui()
+	update_turn_owner()
 
 func update_labels(array_to_print, label):
 	if label:
@@ -41,3 +43,10 @@ func update_labels(array_to_print, label):
 			for i in array_to_print:
 				lines += str(i.zone) + " " + str(i.card_definition.card_name) + "\n"
 			label.text = lines
+
+func update_turn_owner():
+	print(match_mngr.current_turn_owner)
+	if match_mngr.current_turn_owner == 1:
+		turn_owner_lbl.text = "PLAYER"
+	elif match_mngr.current_turn_owner == 2:
+		turn_owner_lbl.text = "ENEMY"

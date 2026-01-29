@@ -8,6 +8,7 @@ class_name cardBase
 @export var dmg_lbl:Label
 @export var health_lbl:Label
 @export var zone_lbl:Label #testing only
+@export var glow:TextureRect
 
 var card_name:String
 var cost:int
@@ -17,12 +18,15 @@ var dmg:int
 var art:Texture
 var card_data
 var card_zone
+var playable:bool
 
 signal card_selected(card)
 
 
 func _ready() -> void:
 	add_to_group("card_views")
+	playable = true
+	card_pulse()
 
 func set_data(d):
 	card_name = d.card_definition.card_name
@@ -57,3 +61,10 @@ func _set_effect_badge(effects:Array):
 func _on_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("mouse_click"):
 		card_selected.emit(card_data)
+
+func card_pulse():
+	if playable:
+		glow.visible = true
+		var tween = get_tree().create_tween()
+		tween.tween_property(glow, "self_modulate:a", 1.0, 0.4)
+		tween.tween_property(glow, "self_modulate:a", 0.2, 0.4)
