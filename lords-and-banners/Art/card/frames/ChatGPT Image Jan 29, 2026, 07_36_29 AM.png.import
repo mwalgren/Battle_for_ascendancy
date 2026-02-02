@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://blnrb5qieaq1l"
-path="res://.godot/imported/frame.png-68fa6031bcf1941ffcaefb31c9617af2.ctex"
+uid="uid://dwg8v8usr0ot5"
+path="res://.godot/imported/ChatGPT Image Jan 29, 2026, 07_36_29 AM.png-3d501f8a9e9d86657728dfff87baee7c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/card/frame.png"
-dest_files=["res://.godot/imported/frame.png-68fa6031bcf1941ffcaefb31c9617af2.ctex"]
+source_file="res://Art/card/frames/ChatGPT Image Jan 29, 2026, 07_36_29 AM.png"
+dest_files=["res://.godot/imported/ChatGPT Image Jan 29, 2026, 07_36_29 AM.png-3d501f8a9e9d86657728dfff87baee7c.ctex"]
 
 [params]
 

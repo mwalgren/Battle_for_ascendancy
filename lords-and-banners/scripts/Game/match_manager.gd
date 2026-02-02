@@ -27,6 +27,7 @@ var enemy_deck#:EnemyDeckInstance
 #ui nodes
 @export var hand:HBoxContainer
 @export var player_board:HBoxContainer
+@export var board_blcker:Panel
 
 
 #decklist
@@ -117,6 +118,7 @@ func _on_player_board_selected_slot(slot: Variant) -> void:
 func _on_hand_card_play_requested(card: Variant) -> void:
 	if can_play_card(card):
 		_currently_selected_card = card
+		board_blcker.visible = false
 	else: 
 		push_warning("can_play_card() error : Card is not Valid") #debug
 

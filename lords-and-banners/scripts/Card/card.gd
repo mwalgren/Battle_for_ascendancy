@@ -8,14 +8,14 @@ class_name cardBase
 @export var dmg_lbl:Label
 @export var health_lbl:Label
 @export var zone_lbl:Label #testing only
-@export var glow:TextureRect
+@export var card_art:TextureRect
+@export var card_glow:Sprite2D
 
 var card_name:String
 var cost:int
 var health:int
 var armor:int
 var dmg:int
-var art:Texture
 var card_data
 var card_zone
 var playable:bool
@@ -25,8 +25,6 @@ signal card_selected(card)
 
 func _ready() -> void:
 	add_to_group("card_views")
-	playable = true
-	card_pulse()
 
 func set_data(d):
 	card_name = d.card_definition.card_name
@@ -34,7 +32,7 @@ func set_data(d):
 	health = d.card_definition.max_health
 	armor = d.card_definition.armor
 	dmg = d.card_definition.base_dmg
-	art = d.card_definition.card_art
+	card_art.texture = d.card_definition.card_art
 	card_data = d
 	card_zone = d.zone
 	set_text()
@@ -62,9 +60,11 @@ func _on_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("mouse_click"):
 		card_selected.emit(card_data)
 
-func card_pulse():
-	if playable:
-		glow.visible = true
-		var tween = get_tree().create_tween()
-		tween.tween_property(glow, "self_modulate:a", 1.0, 0.4)
-		tween.tween_property(glow, "self_modulate:a", 0.2, 0.4)
+#func card_pulse():
+		#glow.visible = true
+		#var tween = get_tree().create_tween()
+		#tween.set_loops(5)
+		#tween.tween_property(glow, "self_modulate:a", 0.85, 5)
+
+func _on_mouse_entered() -> void:
+	pass
