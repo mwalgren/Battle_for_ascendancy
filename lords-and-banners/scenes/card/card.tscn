@@ -3,20 +3,20 @@
 [ext_resource type="Script" uid="uid://ckmetbkxbjb0b" path="res://scripts/Card/card.gd" id="1_imta7"]
 [ext_resource type="PackedScene" uid="uid://bwoxsvle13xm1" path="res://scenes/effects/effect_icon.tscn" id="2_vtcvk"]
 [ext_resource type="Texture2D" uid="uid://blnrb5qieaq1l" path="res://Art/card/frames/frame.png" id="3_vtcvk"]
+[ext_resource type="Texture2D" uid="uid://dvvwyr2ji0hjr" path="res://Art/card/glow/796.png" id="4_kaf1t"]
 [ext_resource type="Shader" uid="uid://cqbcxwev13r8p" path="res://shaders/card_glow.gdshader" id="5_kaf1t"]
 [ext_resource type="FontFile" uid="uid://fgu6pax6y86u" path="res://Art/fonts/Gorck Helozat.ttf" id="6_kaf1t"]
-[ext_resource type="Texture2D" uid="uid://dp6qp8kbgtb52" path="res://Art/card/glow/a1843961409a40687a09056418bf6132d0d87ca8.png" id="6_ri62e"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_788ek"]
+width = 64
+height = 64
 seamless = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v07qs"]
 shader = ExtResource("5_kaf1t")
 shader_parameter/n = SubResource("NoiseTexture2D_788ek")
-shader_parameter/intensity = 2.5
+shader_parameter/intensity = 2.7
 shader_parameter/speed = 0.5
-shader_parameter/softness = 1.2
-shader_parameter/flicker = 0.35
 
 [node name="Card" type="Control" node_paths=PackedStringArray("effects_container", "cost_lbl", "name_lbl", "dmg_lbl", "health_lbl", "zone_lbl", "card_art", "card_glow")]
 custom_minimum_size = Vector2(210, 256)
@@ -57,10 +57,11 @@ size_flags_horizontal = 0
 mouse_filter = 2
 
 [node name="card_glow" type="Sprite2D" parent="."]
+visible = false
 material = SubResource("ShaderMaterial_v07qs")
-position = Vector2(111.500015, 128)
-scale = Vector2(0.8033334, 0.90666676)
-texture = ExtResource("6_ri62e")
+position = Vector2(111.00001, 128.5)
+scale = Vector2(0.7938462, 0.90153855)
+texture = ExtResource("4_kaf1t")
 
 [node name="Art" type="Control" parent="."]
 layout_mode = 1
@@ -179,4 +180,3 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]
-[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

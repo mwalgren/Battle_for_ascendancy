@@ -65,6 +65,3 @@ func _on_gui_input(event: InputEvent) -> void:
 		#var tween = get_tree().create_tween()
 		#tween.set_loops(5)
 		#tween.tween_property(glow, "self_modulate:a", 0.85, 5)
-
-func _on_mouse_entered() -> void:
-	pass
