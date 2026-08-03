@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DefaultDeck" load_steps=3 format=3 uid="uid://lbvputaj065c"]
+
+[ext_resource type="Script" uid="uid://scb05g3e8wf6" path="res://scripts/Deck/default_decks.gd" id="1_futr4"]
+[ext_resource type="Texture2D" uid="uid://bny1xaw2w20i8" path="res://Art/effects/sprites/Poison-Icon-Prototype.png" id="1_ljir1"]
+
+[resource]
+script = ExtResource("1_futr4")
+hero_icon = ExtResource("1_ljir1")
+hero_class = "Shadow"
+hero_subclass = "Poison Master"
+default_deck = {
+"A001": 5,
+"A002": 5
+}
+metadata/_custom_type_script = "uid://scb05g3e8wf6"

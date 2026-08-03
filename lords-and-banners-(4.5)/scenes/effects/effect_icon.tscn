@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3 uid="uid://bwoxsvle13xm1"]
+
+[ext_resource type="Script" uid="uid://bbyks5d5hrt8j" path="res://scripts/Effects/effect_icon_scene.gd" id="1_o480s"]
+
+[node name="EffectIcon" type="Control" node_paths=PackedStringArray("icon")]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 3
+anchor_right = 0.030000001
+anchor_bottom = 0.046000004
+offset_right = 0.43999863
+offset_bottom = 0.19199753
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o480s")
+icon = NodePath("MarginContainer/IconTexture")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 0
+offset_right = 35.0
+offset_bottom = 30.0
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer"]
+layout_mode = 2
+color = Color(0.11393506, 0.12193381, 0.14443412, 1)
+
+[node name="IconTexture" type="TextureRect" parent="MarginContainer"]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=3 format=3 uid="uid://crgkv6hslcwis"]
+
+[ext_resource type="Script" uid="uid://cqabe0d70h33t" path="res://scripts/Card/card_data.gd" id="1_d4y6u"]
+[ext_resource type="Script" uid="uid://rxtvq5l4gw0f" path="res://scripts/Card/card_effect_data.gd" id="2_cvl1i"]
+
+[resource]
+script = ExtResource("1_d4y6u")
+card_id = "A001"
+faction = "Player"
+tags = ["Poison"]
+card_name = "Poison Assassin"
+card_descrip = "Throws poison flasks"
+rarity = "Common"
+max_health = 2
+base_dmg = 1
+target_type = "single"
+cost = 1
+metadata/_custom_type_script = "uid://cqabe0d70h33t"

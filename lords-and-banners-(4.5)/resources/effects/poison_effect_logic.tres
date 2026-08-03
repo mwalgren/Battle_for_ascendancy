@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PoisonEffectLogic" load_steps=2 format=3 uid="uid://c2j0fi46jb8fx"]
+
+[ext_resource type="Script" uid="uid://2rrcs105ypmo" path="res://scripts/Effects/poison_effect_logic.gd" id="1_s8htn"]
+
+[resource]
+script = ExtResource("1_s8htn")
+metadata/_custom_type_script = "uid://2rrcs105ypmo"
