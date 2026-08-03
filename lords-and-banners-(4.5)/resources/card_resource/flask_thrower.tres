@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=3 format=3 uid="uid://dm3ojtepls1fm"]
+
+[ext_resource type="Script" uid="uid://cqabe0d70h33t" path="res://scripts/Card/card_data.gd" id="1_7u8tk"]
+[ext_resource type="Script" uid="uid://rxtvq5l4gw0f" path="res://scripts/Card/card_effect_data.gd" id="2_t2odq"]
+
+[resource]
+script = ExtResource("1_7u8tk")
+card_id = "A002"
+faction = "Player"
+tags = ["Poison"]
+card_name = "Bingus"
+card_descrip = "Domingus"
+rarity = "Common"
+max_health = 1
+base_dmg = 1
+target_type = "single"
+cost = 1
+metadata/_custom_type_script = "uid://cqabe0d70h33t"
