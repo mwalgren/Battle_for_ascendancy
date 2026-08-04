@@ -10,7 +10,9 @@ extends Control
 @export var deck_print:Label
 @export var hand_print:Label
 @export var turn_owner_lbl:Label
+@export var deck_button:Button
 
+@export var deck_preview_screen:PackedScene
 
 func _ready() -> void:
 	update_debug_ui()
@@ -50,3 +52,12 @@ func update_turn_owner():
 		turn_owner_lbl.text = "PLAYER"
 	elif match_mngr.current_turn_owner == 2:
 		turn_owner_lbl.text = "ENEMY"
+
+
+func open_deck_screen():
+	var deck_scene_inst = deck_preview_screen.instantiate()
+	deck_scene_inst.load_deck(match_mngr.player_deck)
+	add_child(deck_scene_inst)
+
+func _on_button_pressed() -> void:
+	open_deck_screen()

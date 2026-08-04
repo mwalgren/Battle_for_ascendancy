@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://fp2corq308r6"]
+
+[ext_resource type="Script" uid="uid://bclskbdj4yq5s" path="res://scripts/Deck/deck_scene_scripts/deck_scene.gd" id="1_1nysg"]
+[ext_resource type="PackedScene" uid="uid://pcf3q3petvff" path="res://scenes/card/card.tscn" id="2_6u2dp"]
+
+[node name="DeckScene" type="Panel" unique_id=833474889 node_paths=PackedStringArray("hbox")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1nysg")
+card_scene = ExtResource("2_6u2dp")
+hbox = NodePath("HBoxContainer")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=175342684]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button" type="Button" parent="." unique_id=1380834765]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.97900003
+anchor_right = 1.0
+anchor_bottom = 0.024
+offset_left = 0.23999023
+offset_bottom = 0.27999878
+grow_horizontal = 0
+text = "X"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

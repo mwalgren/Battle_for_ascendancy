@@ -1,13 +1,14 @@
-[gd_scene load_steps=7 format=3 uid="uid://dpt7sw2scwb23"]
+[gd_scene format=3 uid="uid://dpt7sw2scwb23"]
 
 [ext_resource type="Script" uid="uid://b3endgqgyrrcq" path="res://scripts/Game/match_manager.gd" id="1_h487x"]
 [ext_resource type="Script" uid="uid://c8bc83vffygd6" path="res://scripts/Game/battle_scene_script.gd" id="1_yhjeg"]
 [ext_resource type="Script" uid="uid://d3fcajrv1mriy" path="res://scripts/Board/player_board.gd" id="2_ahewy"]
+[ext_resource type="PackedScene" uid="uid://fp2corq308r6" path="res://scenes/Game/Battle/deck_scene.tscn" id="2_o1g0v"]
 [ext_resource type="Script" uid="uid://dhbage5i0kfwd" path="res://scripts/Game/hand_ui.gd" id="3_heui7"]
 [ext_resource type="PackedScene" uid="uid://pcf3q3petvff" path="res://scenes/card/card.tscn" id="4_4am3u"]
 [ext_resource type="Script" uid="uid://dvjar268o4upq" path="res://scripts/Board/slot_1.gd" id="4_o1g0v"]
 
-[node name="BattleScene" type="Control" node_paths=PackedStringArray("hand_ui", "state_lbl", "btn", "match_mngr", "player_board", "enemy_board", "deck_print", "hand_print", "turn_owner_lbl")]
+[node name="BattleScene" type="Control" unique_id=1653962967 node_paths=PackedStringArray("hand_ui", "state_lbl", "btn", "match_mngr", "player_board", "enemy_board", "deck_print", "hand_print", "turn_owner_lbl", "deck_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,9 +25,11 @@ enemy_board = NodePath("Control/board_zone/enemy_board")
 deck_print = NodePath("Debug/Deck_View/Deck_Text")
 hand_print = NodePath("Debug/Hand_view/Hand_Text")
 turn_owner_lbl = NodePath("Debug/Control/MarginContainer/VBoxContainer/turn_owner")
+deck_button = NodePath("Debug/Button")
+deck_preview_screen = ExtResource("2_o1g0v")
 metadata/_edit_lock_ = true
 
-[node name="Control" type="Control" parent="."]
+[node name="Control" type="Control" parent="." unique_id=1629860843]
 layout_mode = 1
 anchor_left = 0.12200001
 anchor_top = 0.245
@@ -37,7 +40,7 @@ offset_top = 0.3999939
 offset_right = -0.32006836
 offset_bottom = -0.23999023
 
-[node name="board_zone" type="VBoxContainer" parent="Control"]
+[node name="board_zone" type="VBoxContainer" parent="Control" unique_id=1126513450]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -46,17 +49,17 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 15
 
-[node name="enemy_board" type="HBoxContainer" parent="Control/board_zone"]
+[node name="enemy_board" type="HBoxContainer" parent="Control/board_zone" unique_id=1693562718]
 custom_minimum_size = Vector2(300, 300)
 layout_mode = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="slot_1" type="Control" parent="Control/board_zone/enemy_board"]
+[node name="slot_1" type="Control" parent="Control/board_zone/enemy_board" unique_id=191135443]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 
-[node name="ColorRect" type="ColorRect" parent="Control/board_zone/enemy_board/slot_1"]
+[node name="ColorRect" type="ColorRect" parent="Control/board_zone/enemy_board/slot_1" unique_id=1007020819]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -65,11 +68,11 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.08235294)
 
-[node name="slot_2" type="Control" parent="Control/board_zone/enemy_board"]
+[node name="slot_2" type="Control" parent="Control/board_zone/enemy_board" unique_id=291732500]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 
-[node name="ColorRect2" type="ColorRect" parent="Control/board_zone/enemy_board/slot_2"]
+[node name="ColorRect2" type="ColorRect" parent="Control/board_zone/enemy_board/slot_2" unique_id=682950357]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -78,11 +81,11 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.08235294)
 
-[node name="slot_3" type="Control" parent="Control/board_zone/enemy_board"]
+[node name="slot_3" type="Control" parent="Control/board_zone/enemy_board" unique_id=2119049517]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 
-[node name="ColorRect3" type="ColorRect" parent="Control/board_zone/enemy_board/slot_3"]
+[node name="ColorRect3" type="ColorRect" parent="Control/board_zone/enemy_board/slot_3" unique_id=957382393]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -91,11 +94,11 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.08235294)
 
-[node name="slot_4" type="Control" parent="Control/board_zone/enemy_board"]
+[node name="slot_4" type="Control" parent="Control/board_zone/enemy_board" unique_id=290669729]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 
-[node name="ColorRect4" type="ColorRect" parent="Control/board_zone/enemy_board/slot_4"]
+[node name="ColorRect4" type="ColorRect" parent="Control/board_zone/enemy_board/slot_4" unique_id=360471770]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -104,17 +107,17 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.08235294)
 
-[node name="Label2" type="Label" parent="Control/board_zone"]
+[node name="Label2" type="Label" parent="Control/board_zone" unique_id=484973084]
 layout_mode = 2
 text = "BOARD ZONE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Control" type="Control" parent="Control/board_zone"]
+[node name="Control" type="Control" parent="Control/board_zone" unique_id=2011580053]
 custom_minimum_size = Vector2(300, 300)
 layout_mode = 2
 
-[node name="player_board" type="HBoxContainer" parent="Control/board_zone/Control" node_paths=PackedStringArray("match_manager")]
+[node name="player_board" type="HBoxContainer" parent="Control/board_zone/Control" unique_id=1542426869 node_paths=PackedStringArray("match_manager")]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -126,13 +129,13 @@ theme_override_constants/separation = 20
 script = ExtResource("2_ahewy")
 match_manager = NodePath("../../../../MatchManager")
 
-[node name="slot_0" type="Control" parent="Control/board_zone/Control/player_board"]
+[node name="slot_0" type="Control" parent="Control/board_zone/Control/player_board" unique_id=287263254]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 script = ExtResource("4_o1g0v")
 slot_idx = 0
 
-[node name="ColorRect" type="ColorRect" parent="Control/board_zone/Control/player_board/slot_0"]
+[node name="ColorRect" type="ColorRect" parent="Control/board_zone/Control/player_board/slot_0" unique_id=986858293]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -142,18 +145,18 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.08235294)
 
-[node name="CardAnchor" type="Control" parent="Control/board_zone/Control/player_board/slot_0"]
+[node name="CardAnchor" type="Control" parent="Control/board_zone/Control/player_board/slot_0" unique_id=1121371349]
 layout_mode = 1
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="slot_1" type="Control" parent="Control/board_zone/Control/player_board"]
+[node name="slot_1" type="Control" parent="Control/board_zone/Control/player_board" unique_id=434593709]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 script = ExtResource("4_o1g0v")
 slot_idx = 1
 
-[node name="ColorRect2" type="ColorRect" parent="Control/board_zone/Control/player_board/slot_1"]
+[node name="ColorRect2" type="ColorRect" parent="Control/board_zone/Control/player_board/slot_1" unique_id=81336141]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -163,18 +166,18 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.08235294)
 
-[node name="CardAnchor" type="Control" parent="Control/board_zone/Control/player_board/slot_1"]
+[node name="CardAnchor" type="Control" parent="Control/board_zone/Control/player_board/slot_1" unique_id=1364438946]
 layout_mode = 1
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="slot_2" type="Control" parent="Control/board_zone/Control/player_board"]
+[node name="slot_2" type="Control" parent="Control/board_zone/Control/player_board" unique_id=851928721]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 script = ExtResource("4_o1g0v")
 slot_idx = 2
 
-[node name="ColorRect3" type="ColorRect" parent="Control/board_zone/Control/player_board/slot_2"]
+[node name="ColorRect3" type="ColorRect" parent="Control/board_zone/Control/player_board/slot_2" unique_id=1277197549]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -184,18 +187,18 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.08235294)
 
-[node name="CardAnchor" type="Control" parent="Control/board_zone/Control/player_board/slot_2"]
+[node name="CardAnchor" type="Control" parent="Control/board_zone/Control/player_board/slot_2" unique_id=700864207]
 layout_mode = 1
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="slot_3" type="Control" parent="Control/board_zone/Control/player_board"]
+[node name="slot_3" type="Control" parent="Control/board_zone/Control/player_board" unique_id=904930948]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 script = ExtResource("4_o1g0v")
 slot_idx = 3
 
-[node name="ColorRect" type="ColorRect" parent="Control/board_zone/Control/player_board/slot_3"]
+[node name="ColorRect" type="ColorRect" parent="Control/board_zone/Control/player_board/slot_3" unique_id=990209576]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -205,7 +208,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.08235294)
 
-[node name="CardAnchor" type="Control" parent="Control/board_zone/Control/player_board/slot_3"]
+[node name="CardAnchor" type="Control" parent="Control/board_zone/Control/player_board/slot_3" unique_id=1024530520]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -214,7 +217,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="board_blocker" type="Panel" parent="Control"]
+[node name="board_blocker" type="Panel" parent="Control" unique_id=314176449]
 modulate = Color(1, 1, 1, 0.49019608)
 layout_mode = 1
 anchors_preset = -1
@@ -227,13 +230,13 @@ offset_top = -0.056030273
 offset_right = -0.35205078
 offset_bottom = 0.095947266
 
-[node name="MatchManager" type="Node2D" parent="." node_paths=PackedStringArray("hand", "player_board", "board_blcker")]
+[node name="MatchManager" type="Node2D" parent="." unique_id=707058146 node_paths=PackedStringArray("hand", "player_board", "board_blcker")]
 script = ExtResource("1_h487x")
 hand = NodePath("../Hand/HBoxContainer")
 player_board = NodePath("../Control/board_zone/Control/player_board")
 board_blcker = NodePath("../Control/board_blocker")
 
-[node name="Hand" type="Control" parent="." node_paths=PackedStringArray("card_container")]
+[node name="Hand" type="Control" parent="." unique_id=1624920105 node_paths=PackedStringArray("card_container")]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 1
 anchor_top = 0.8
@@ -246,7 +249,7 @@ script = ExtResource("3_heui7")
 card_scene = ExtResource("4_4am3u")
 card_container = NodePath("HBoxContainer")
 
-[node name="Label" type="Label" parent="Hand"]
+[node name="Label" type="Label" parent="Hand" unique_id=420466469]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -259,7 +262,7 @@ text = "HAND ZONE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Hand"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Hand" unique_id=1198780320]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -268,7 +271,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 12
 
-[node name="Debug" type="Control" parent="."]
+[node name="Debug" type="Control" parent="." unique_id=1063657130]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -279,7 +282,7 @@ grow_vertical = 2
 mouse_filter = 2
 metadata/_edit_lock_ = true
 
-[node name="Control" type="Control" parent="Debug"]
+[node name="Control" type="Control" parent="Debug" unique_id=1663824757]
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 0.134
@@ -287,7 +290,7 @@ offset_bottom = 0.16799927
 grow_horizontal = 2
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="Debug/Control"]
+[node name="MarginContainer" type="MarginContainer" parent="Debug/Control" unique_id=1539708368]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -296,23 +299,23 @@ offset_bottom = 0.08538818
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Debug/Control/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Debug/Control/MarginContainer" unique_id=629182815]
 layout_mode = 2
 
-[node name="turn_state" type="Label" parent="Debug/Control/MarginContainer/VBoxContainer"]
+[node name="turn_state" type="Label" parent="Debug/Control/MarginContainer/VBoxContainer" unique_id=1619770496]
 custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="turn_owner" type="Label" parent="Debug/Control/MarginContainer/VBoxContainer"]
+[node name="turn_owner" type="Label" parent="Debug/Control/MarginContainer/VBoxContainer" unique_id=1793825426]
 custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 text = "TURN_OWNER"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="EndPhase" type="Button" parent="Debug"]
+[node name="EndPhase" type="Button" parent="Debug" unique_id=1501905559]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.93600005
@@ -327,7 +330,7 @@ grow_horizontal = 0
 grow_vertical = 2
 text = "End "
 
-[node name="Deck_View" type="Control" parent="Debug"]
+[node name="Deck_View" type="Control" parent="Debug" unique_id=922532787]
 layout_mode = 1
 anchor_top = 0.1
 anchor_right = 0.123
@@ -337,7 +340,7 @@ offset_bottom = -545.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Deck_Text" type="Label" parent="Debug/Deck_View"]
+[node name="Deck_Text" type="Label" parent="Debug/Deck_View" unique_id=2051303933]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -345,7 +348,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Hand_view" type="Control" parent="Debug"]
+[node name="Hand_view" type="Control" parent="Debug" unique_id=1305788047]
 layout_mode = 1
 anchor_top = 0.527
 anchor_right = 0.116000004
@@ -355,7 +358,7 @@ offset_top = -0.55999756
 offset_right = 0.30799866
 offset_bottom = 0.5199585
 
-[node name="Hand_Text" type="Label" parent="Debug/Hand_view"]
+[node name="Hand_Text" type="Label" parent="Debug/Hand_view" unique_id=1538634721]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -363,7 +366,22 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Button" type="Button" parent="Debug" unique_id=1577282140]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95500004
+anchor_top = 0.952
+anchor_right = 0.99700004
+anchor_bottom = 0.98700005
+offset_left = 0.664917
+offset_top = -0.5600586
+offset_right = -0.6890869
+offset_bottom = 0.6398926
+grow_horizontal = 0
+grow_vertical = 0
+text = "Deck"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1310428929]
 position = Vector2(716, 635)
 
 [connection signal="selected_slot" from="Control/board_zone/Control/player_board" to="MatchManager" method="_on_player_board_selected_slot"]
@@ -372,3 +390,4 @@ position = Vector2(716, 635)
 [connection signal="state_changed" from="MatchManager" to="." method="_on_match_manager_state_changed"]
 [connection signal="card_play_requested" from="Hand" to="MatchManager" method="_on_hand_card_play_requested"]
 [connection signal="pressed" from="Debug/EndPhase" to="MatchManager" method="_on_button_pressed"]
+[connection signal="pressed" from="Debug/Button" to="." method="_on_button_pressed"]
