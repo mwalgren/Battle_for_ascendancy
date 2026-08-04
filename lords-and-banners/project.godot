@@ -15,7 +15,10 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="LordsAndBanners"
+<<<<<<< Updated upstream
 run/main_scene="uid://bnh6w2cnhrstc"
+=======
+>>>>>>> Stashed changes
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://Art/icon.svg"
 

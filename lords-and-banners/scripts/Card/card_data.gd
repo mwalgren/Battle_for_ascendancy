@@ -22,7 +22,6 @@ class_name CardData
 #------------------------------------
 @export_category("Damage & Effects")
 @export var base_dmg:int
-@export var status_effects:Array[CardEffectData]
 @export var target_type:String
 
 
